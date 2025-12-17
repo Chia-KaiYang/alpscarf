@@ -24,7 +24,7 @@ alpscarf_add_width <- function(dwell_df = NULL, width_mode = c("linear", "log"))
                                       1 + round(log10(dwell_duration + 1)) else
                                       1 + round(dwell_duration + 1),
              bar_position = 0.5 * (cumsum(dwell_duration) + cumsum(c(0, dwell_duration[-length(dwell_duration)]))),
-             dwell_lt_100ms = if_else(dwell_duration <= 3, 0, NULL))
+             dwell_lt_100ms = if_else(dwell_duration <= 3, 0, -1))
 
     dwell_alp_df %<>% bind_rows(df_p_trans)
   }
